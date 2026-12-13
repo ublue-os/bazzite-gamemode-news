@@ -40,11 +40,17 @@ def test_branch_config_stable(mod):
 
 
 def test_branch_config_testing(mod):
-    assert mod.branch_config("testing") == (True, "beta")
+    assert mod.branch_config("testing") == (True, "rc")
 
 
 def test_branch_config_unstable(mod):
-    assert mod.branch_config("unstable") == (True, "preview")
+    assert mod.branch_config("unstable") == (True, "main")
+
+
+def test_branch_channels_have_label_and_color(mod):
+    for _prerelease, channel in mod.BRANCH_CONFIG.values():
+        assert channel in mod.CHANNEL_LABELS
+        assert channel in mod.CHANNEL_COLORS
 
 
 def test_branch_config_unknown_raises(mod):

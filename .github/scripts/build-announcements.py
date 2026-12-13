@@ -16,10 +16,12 @@ HTML_FILE = os.path.join(DOCS_DIR, "index.html")
 SOURCE_REPO = os.environ.get("SOURCE_REPO", "ublue-os/bazzite")
 
 # branch -> (prerelease_filter, channel)
+# channel must match the OS branch name Bazzite reports to Steam (os-branch-select -c),
+# since gamemode-news-hook drops entries whose channel differs from it.
 BRANCH_CONFIG = {
     "stable": (False, "rel"),
-    "testing": (True, "beta"),
-    "unstable": (True, "preview"),
+    "testing": (True, "rc"),
+    "unstable": (True, "main"),
 }
 
 
@@ -425,6 +427,7 @@ def generate_html(entries):
 
 CHANNEL_LABELS = {
     "rel": {"en": "Stable", "zh": "稳定版"},
+    "rc": {"en": "Testing", "zh": "测试版"},
     "beta": {"en": "Beta", "zh": "测试版"},
     "preview": {"en": "Preview", "zh": "预览版"},
     "main": {"en": "Super Preview", "zh": "超级前瞻版"},
@@ -432,6 +435,7 @@ CHANNEL_LABELS = {
 
 CHANNEL_COLORS = {
     "rel": "#4caf50",
+    "rc": "#ff9800",
     "beta": "#ff9800",
     "preview": "#f44336",
     "main": "#e40336",

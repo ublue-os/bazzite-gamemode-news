@@ -24,7 +24,7 @@ lang: schinese
 |-------|----------|-------------|
 | `title` | yes | Card title displayed in Steam |
 | `date` | no | Publish time. `YYYY-MM-DD HH:MM`, `YYYY-MM-DD` (auto-appends 00:00), or omit (uses CI build time). Interpreted as Asia/Shanghai timezone |
-| `channel` | no | OS branch filter: `rel`, `beta`, `preview`. Empty = all channels |
+| `channel` | no | OS branch filter: `rel`, `rc`, `main`. Empty = all channels |
 | `lang` | no | Language filter: `schinese`, `english`, etc. Empty = all languages. If no announcement matches the user's language, English announcements are shown as fallback |
 
 ### Body
